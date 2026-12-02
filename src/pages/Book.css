@@ -1,0 +1,243 @@
+.book-document ion-card-content {
+  padding: 18px;
+}
+
+.book-document__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.book-document__icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--codex-green-soft);
+  color: #0e7c5a;
+  font-size: 22px;
+}
+
+.book-document__top h1 {
+  margin: 8px 0 3px;
+  color: var(--codex-navy);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.book-document__top p {
+  margin: 0;
+  color: var(--codex-muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.reading-progress {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--codex-border);
+}
+
+.reading-progress__labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--codex-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.reading-progress__labels strong {
+  color: var(--codex-green);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.reading-progress__bar {
+  height: 6px;
+  border-radius: 999px;
+  --background: #edf1f5;
+  --progress-background: var(--codex-green);
+}
+
+.reading-progress p {
+  margin: 8px 0 0;
+  color: var(--codex-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.rules-card ion-card-header {
+  padding: 18px 18px 2px;
+}
+
+.rules-list {
+  padding: 8px 8px 10px;
+}
+
+.rule-item {
+  --background: transparent;
+  --padding-start: 8px;
+  --inner-padding-end: 8px;
+  --min-height: 62px;
+  margin: 2px 0;
+  border-radius: 12px;
+}
+
+.rule-item--active {
+  --background: var(--codex-green-soft);
+}
+
+.rule-number {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: 10px;
+  border-radius: 10px;
+  background: #eef2f6;
+  color: var(--codex-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.rule-number.is-active {
+  background: var(--codex-green);
+  color: #ffffff;
+}
+
+.rule-item ion-label h3 {
+  margin: 0 0 3px;
+  color: var(--codex-navy);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.rule-item ion-label p {
+  margin: 0;
+  color: var(--codex-muted);
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+.rule-item--active ion-label h3 {
+  color: #0e7c5a;
+}
+
+.rule-item__chevron {
+  color: #aab5c2;
+  font-size: 15px;
+}
+
+.rule-item__check {
+  color: var(--codex-green);
+  font-size: 19px;
+}
+
+.rule-content ion-card-header {
+  padding: 20px 20px 0;
+}
+
+.rule-content ion-card-title {
+  display: block;
+  margin-top: 4px;
+  font-size: 23px;
+  line-height: 1.15;
+}
+
+.rule-content ion-card-subtitle {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.rule-content ion-card-content {
+  padding: 16px 20px 20px;
+}
+
+.rule-content__body p {
+  margin: 0 0 14px;
+  color: #33445a;
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.rule-content__body p:last-child {
+  margin-bottom: 0;
+}
+
+.rule-keypoints {
+  margin-top: 18px;
+  padding: 14px 14px 12px;
+  border: 1px solid var(--codex-border);
+  border-radius: 14px;
+  background: #f8fafc;
+}
+
+.rule-keypoints h4 {
+  margin: 0 0 9px;
+  color: var(--codex-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rule-keypoints ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rule-keypoints li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: #33445a;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.rule-keypoints li ion-icon {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--codex-green);
+  font-size: 14px;
+}
+
+.accept-block {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--codex-border);
+}
+
+.accept-note {
+  margin: 0 0 12px;
+  color: var(--codex-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.accepted-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 10px 0 0;
+  color: #0e7c5a;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.accepted-note ion-icon {
+  font-size: 15px;
+}

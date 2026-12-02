@@ -1,8 +1,15 @@
-import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
+import { IonApp, IonRouterOutlet, IonSplitPane, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import { Navigate, Route } from 'react-router-dom';
+import { addIcons } from 'ionicons';
+import { chevronDownCircle } from 'ionicons/icons';
+import { Navigate, Route, useLocation } from 'react-router-dom';
 
+import AppMenu from './components/AppMenu';
+import Book from './pages/Book';
+import Feedback from './pages/Feedback';
 import Home from './pages/Home';
+import Profile from './pages/Profile';
+import Welcome from './pages/Welcome';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -20,29 +27,38 @@ import '@ionic/react/css/text-transformation.css';
 import '@ionic/react/css/flex-utils.css';
 import '@ionic/react/css/display.css';
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
-
-/* import '@ionic/react/css/palettes/dark.always.css'; */
-/* import '@ionic/react/css/palettes/dark.class.css'; */
-import '@ionic/react/css/palettes/dark.system.css';
-
 /* Theme variables */
 import './theme/variables.css';
+import './theme/global.css';
 
-setupIonicReact();
+setupIonicReact({ mode: 'md' });
+
+addIcons({ chevronDownCircle });
+
+const AppShell: React.FC = () => {
+  const { pathname } = useLocation();
+  const isWelcome = pathname === '/welcome';
+
+  return (
+    <IonSplitPane contentId="main" when="(min-width: 992px)" disabled={isWelcome}>
+      <AppMenu disabled={isWelcome} />
+      <IonRouterOutlet id="main">
+        <Route path="/welcome" element={<Welcome />} />
+        <Route path="/home" element={<Home />} />
+        <Route path="/book" element={<Book />} />
+        <Route path="/feedback" element={<Feedback />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/" element={<Navigate to="/welcome" replace />} />
+        <Route path="*" element={<Navigate to="/welcome" replace />} />
+      </IonRouterOutlet>
+    </IonSplitPane>
+  );
+};
 
 const App: React.FC = () => (
   <IonApp>
     <IonReactRouter>
-      <IonRouterOutlet>
-        <Route path="/home" element={<Home />} />
-        <Route path="/" element={<Navigate to="/home" replace />} />
-      </IonRouterOutlet>
+      <AppShell />
     </IonReactRouter>
   </IonApp>
 );

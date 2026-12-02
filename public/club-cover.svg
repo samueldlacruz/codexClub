@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Cancha de pádel de Padel Social SD">
+  <defs>
+    <linearGradient id="coverBackground" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14283F" />
+      <stop offset="1" stop-color="#244B6A" />
+    </linearGradient>
+    <radialGradient id="coverGlow" cx="0" cy="0" r="1" gradientTransform="translate(650 70) rotate(135) scale(260)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#16A67A" stop-opacity=".55" />
+      <stop offset="1" stop-color="#16A67A" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="coverGlowTwo" cx="0" cy="0" r="1" gradientTransform="translate(110 400) rotate(-45) scale(240)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5A8CB0" stop-opacity=".4" />
+      <stop offset="1" stop-color="#5A8CB0" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="paddleGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1FC28F" />
+      <stop offset="1" stop-color="#0E7C5A" />
+    </linearGradient>
+    <filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#071521" flood-opacity=".35" />
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#coverBackground)" />
+  <rect width="800" height="450" fill="url(#coverGlow)" />
+  <rect width="800" height="450" fill="url(#coverGlowTwo)" />
+
+  <g opacity=".12" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 90h800M0 180h800M0 270h800M0 360h800" />
+    <path d="M100 0v450M200 0v450M300 0v450M400 0v450M500 0v450M600 0v450M700 0v450" />
+  </g>
+
+  <g transform="rotate(-5 400 225)">
+    <rect x="120" y="78" width="560" height="294" rx="22" fill="#0A1B2B" opacity=".55" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="3" />
+    <rect x="154" y="108" width="492" height="234" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2" />
+    <path d="M400 108v234M154 225h492" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="2" />
+    <path d="M154 168h492M154 282h492" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="8 9" />
+    <path d="M246 108v234M554 108v234" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="8 9" />
+    <circle cx="400" cy="225" r="5" fill="#16A67A" />
+  </g>
+
+  <g filter="url(#softShadow)" transform="translate(208 300) rotate(-24)">
+    <rect x="-18" y="42" width="36" height="98" rx="18" fill="#0B1C2C" />
+    <rect x="-30" y="-54" width="60" height="108" rx="30" fill="url(#paddleGreen)" />
+    <ellipse cx="0" cy="-6" rx="16" ry="28" fill="#FFFFFF" opacity=".16" />
+    <path d="M-18-26c9-9 27-9 36 0" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2" fill="none" />
+  </g>
+
+  <g filter="url(#softShadow)" transform="translate(596 286) rotate(21)">
+    <rect x="-18" y="42" width="36" height="98" rx="18" fill="#0B1C2C" />
+    <rect x="-30" y="-54" width="60" height="108" rx="30" fill="#F7F8FA" />
+    <ellipse cx="0" cy="-6" rx="16" ry="28" fill="#14283F" opacity=".12" />
+    <path d="M-18-26c9-9 27-9 36 0" stroke="#14283F" stroke-opacity=".25" stroke-width="2" fill="none" />
+  </g>
+
+  <g filter="url(#softShadow)">
+    <circle cx="512" cy="142" r="17" fill="#16A67A" />
+    <path d="M500 133c8 4 10 14 5 22M524 151c-8-4-10-14-5-22" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="2" fill="none" stroke-linecap="round" />
+  </g>
+
+  <g opacity=".5" fill="#FFFFFF">
+    <circle cx="118" cy="108" r="4" />
+    <circle cx="150" cy="78" r="2.5" />
+    <circle cx="88" cy="156" r="2" />
+    <circle cx="684" cy="110" r="3" />
+    <circle cx="718" cy="146" r="2" />
+    <circle cx="666" cy="74" r="2" />
+  </g>
+
+  <g opacity=".35" stroke="#16A67A" stroke-width="1.5" fill="none">
+    <path d="M70 330c38-26 74-26 110 0s72 26 110 0" />
+    <path d="M70 354c38-26 74-26 110 0s72 26 110 0" opacity=".6" />
+  </g>
+</svg>

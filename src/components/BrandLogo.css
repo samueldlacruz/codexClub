@@ -1,0 +1,60 @@
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo__mark {
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(20, 40, 63, 0.18);
+}
+
+.brand-logo__word {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.brand-logo__word span {
+  color: var(--codex-green);
+}
+
+.brand-logo--dark .brand-logo__word {
+  color: var(--codex-navy);
+}
+
+.brand-logo--light .brand-logo__word {
+  color: #ffffff;
+}
+
+.brand-logo--sm .brand-logo__mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.brand-logo--sm .brand-logo__word {
+  font-size: 17px;
+}
+
+.brand-logo--md .brand-logo__mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+}
+
+.brand-logo--md .brand-logo__word {
+  font-size: 21px;
+}
+
+.brand-logo--lg .brand-logo__mark {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+}
+
+.brand-logo--lg .brand-logo__word {
+  font-size: 30px;
+}

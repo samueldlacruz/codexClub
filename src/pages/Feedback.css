@@ -1,0 +1,234 @@
+.feedback-hero {
+  margin: 2px 0 16px;
+}
+
+.feedback-hero h1 {
+  margin: 0;
+  color: var(--codex-navy);
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.feedback-hero .muted {
+  margin: 7px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.feedback-guide-card {
+  border-color: #d7eee5;
+  background: linear-gradient(135deg, #e9f8f2 0%, #f8fbfa 100%);
+  box-shadow: none;
+}
+
+.feedback-guide-card ion-card-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.feedback-guide-card__icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--codex-green);
+  font-size: 19px;
+  box-shadow: 0 4px 12px rgba(22, 166, 122, 0.12);
+}
+
+.feedback-guide-card h3 {
+  margin: 0 0 3px;
+  color: var(--codex-navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.feedback-guide-card p {
+  margin: 0;
+  color: #48605a;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.member-list {
+  display: grid;
+  gap: 8px;
+}
+
+.member-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--codex-border);
+  border-radius: 16px;
+  background: #ffffff;
+  color: var(--codex-text);
+  text-align: left;
+  box-shadow: 0 1px 2px rgba(20, 40, 63, 0.04);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transition:
+    background 0.12s ease,
+    transform 0.12s ease;
+}
+
+.member-card:active {
+  background: #f7faf9;
+  transform: scale(0.99);
+}
+
+.member-card__avatar {
+  width: 42px;
+  height: 42px;
+  font-size: 12.5px;
+}
+
+.member-card__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.member-card__name {
+  color: var(--codex-navy);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.member-card__role {
+  margin-top: 2px;
+  color: var(--codex-muted);
+  font-size: 11px;
+}
+
+.member-card__hint {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  margin-left: auto;
+  color: #aab5c2;
+  font-size: 16px;
+}
+
+ion-modal.feedback-modal {
+  --border-radius: 24px 24px 0 0;
+  --box-shadow: 0 -20px 60px rgba(4, 12, 20, 0.25);
+}
+
+.feedback-modal__content {
+  --background: #ffffff;
+}
+
+.feedback-sheet {
+  padding: 4px 20px calc(24px + env(safe-area-inset-bottom));
+}
+
+.feedback-sheet__handle {
+  width: 38px;
+  height: 4px;
+  margin: 8px auto 18px;
+  border-radius: 999px;
+  background: #dbe2ea;
+}
+
+.feedback-sheet__member {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.feedback-sheet__avatar {
+  width: 46px;
+  height: 46px;
+  font-size: 14px;
+}
+
+.feedback-sheet__member h2 {
+  margin: 0;
+  color: var(--codex-navy);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.feedback-sheet__member p {
+  margin: 2px 0 0;
+  color: var(--codex-muted);
+  font-size: 11.5px;
+}
+
+.feedback-sheet__types {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.type-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border: 1px solid var(--codex-border);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--codex-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.type-chip ion-icon {
+  font-size: 14px;
+}
+
+.type-chip--active {
+  border-color: #bfe8da;
+  background: var(--codex-green-soft);
+  color: #0e7c5a;
+}
+
+.feedback-sheet__textarea {
+  margin-top: 16px;
+  --border-radius: 14px;
+  --border-color: var(--codex-border);
+  --highlight-color-focused: var(--codex-green);
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --padding-top: 10px;
+  --padding-bottom: 10px;
+  font-size: 13px;
+}
+
+.feedback-sheet__hint {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 10px 0 16px;
+  color: var(--codex-muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.feedback-sheet__hint ion-icon {
+  flex: 0 0 auto;
+  font-size: 13px;
+}
+
+.feedback-sheet__cancel {
+  --color: var(--codex-muted);
+  height: 44px;
+  margin-top: 4px;
+  font-size: 13px;
+}

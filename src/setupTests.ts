@@ -23,3 +23,18 @@ window.matchMedia =
       dispatchEvent: () => false,
     };
   };
+
+// jsdom doesn't implement ResizeObserver, which Ionic uses for layout observers.
+if (!window.ResizeObserver) {
+  window.ResizeObserver = class {
+    observe() {
+      return undefined;
+    }
+    unobserve() {
+      return undefined;
+    }
+    disconnect() {
+      return undefined;
+    }
+  } as unknown as typeof ResizeObserver;
+}

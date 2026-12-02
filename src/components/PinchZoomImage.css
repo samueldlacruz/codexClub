@@ -1,0 +1,68 @@
+.pinch-zoom {
+  position: relative;
+  overflow: hidden;
+  background: var(--codex-navy);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.pinch-zoom img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center;
+  transition: transform 0.08s linear;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.pinch-zoom.is-zoomed img {
+  transition: none;
+}
+
+.pinch-zoom__hint {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(10, 24, 38, 0.6);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.pinch-zoom__hint ion-icon {
+  font-size: 12px;
+}
+
+.pinch-zoom__reset {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(10, 24, 38, 0.66);
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.pinch-zoom__reset ion-icon {
+  font-size: 16px;
+}

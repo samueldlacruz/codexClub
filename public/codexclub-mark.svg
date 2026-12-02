@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CodexClub">
+  <defs>
+    <linearGradient id="markGradient" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#244B6A" />
+      <stop offset="1" stop-color="#14283F" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#markGradient)" />
+  <path d="M20 22.5c0-1.4 1.1-2.5 2.5-2.5H32v28H22.5A2.5 2.5 0 0 1 20 45.5v-23Z" fill="#FFFFFF" opacity=".96" />
+  <path d="M44 22.5c0-1.4-1.1-2.5-2.5-2.5H32v28h9.5a2.5 2.5 0 0 0 2.5-2.5v-23Z" fill="#FFFFFF" opacity=".72" />
+  <path d="M32 20v28" stroke="#14283F" stroke-width="2" opacity=".35" />
+  <circle cx="46" cy="18" r="6" fill="#16A67A" />
+  <path d="m43.5 18 1.8 1.8 3.4-3.6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
