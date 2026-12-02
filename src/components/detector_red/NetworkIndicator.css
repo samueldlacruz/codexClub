@@ -1,0 +1,51 @@
+
+.network-banner {
+  width: 100%;
+  padding: 12px 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+
+  box-sizing: border-box;
+  animation: slideDown 0.3s ease-out;
+}
+
+.network-banner ion-icon {
+  font-size: 21px;
+}
+
+.network-online {
+  background: linear-gradient(135deg, #2e7d32, #43a047);
+}
+
+.network-offline {
+  background: linear-gradient(135deg, #c62828, #e53935);
+}
+
+.network-loading {
+  background: #64748b;
+}
+
+.network-type {
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

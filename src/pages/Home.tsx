@@ -36,6 +36,7 @@ import { useNavigate } from 'react-router-dom';
 
 import BottomNav from '../components/BottomNav';
 import PinchZoomImage from '../components/PinchZoomImage';
+import NetworkIndicator from '../components/detector_red/NetworkIndicator';
 import { CLUB, MCP_LINK } from '../data/mock';
 import './Home.css';
 
@@ -95,6 +96,7 @@ const Home: React.FC = () => {
   return (
     <IonPage>
       <IonHeader className="app-header">
+        <NetworkIndicator />
         <IonToolbar>
           <IonButtons slot="start">
             <IonMenuButton aria-label="Abrir menú" />
