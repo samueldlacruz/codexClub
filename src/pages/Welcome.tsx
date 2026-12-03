@@ -21,8 +21,6 @@ const Welcome: React.FC = () => {
     });
   };
 
-
-
   useEffect(() => {
     const checkNetworkStatus = async () => {
       const estado = await Network.getStatus();
@@ -44,7 +42,7 @@ const Welcome: React.FC = () => {
     });
 
     return () => {
-      networkListener.remove();
+      void networkListener.then((handle) => handle.remove());
     };
   }, []);
 
@@ -63,9 +61,7 @@ const Welcome: React.FC = () => {
                 <br />
                 <span>su comunidad.</span>
               </h1>
-              <p className="welcome__connection">
-                {messageConection}
-              </p>
+              <p className="welcome__connection">{messageConection}</p>
               <p className="welcome__lead">
                 Las reglas unen a tu comunidad. CodexClub reúne el código de convivencia, el feedback entre miembros y
                 la integración con tu asistente IA en un solo lugar.

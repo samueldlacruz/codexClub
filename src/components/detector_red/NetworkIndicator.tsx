@@ -1,14 +1,10 @@
 import { IonIcon } from '@ionic/react';
-import {
-  cloudDoneOutline,
-  cloudOfflineOutline
-} from 'ionicons/icons';
+import { cloudDoneOutline, cloudOfflineOutline } from 'ionicons/icons';
 
 import { useNetworkStatus } from './useNetworkStatus';
 import './NetworkIndicator.css';
 
 const NetworkIndicator: React.FC = () => {
-
   // Obtener el estado de conectividad
   const { connected, connectionType, isLoading } = useNetworkStatus();
 
@@ -23,27 +19,17 @@ const NetworkIndicator: React.FC = () => {
 
   return (
     <div
-      className={`network-banner ${
-        connected ? 'network-online' : 'network-offline'
-      }`}
+      className={`network-banner ${connected ? 'network-online' : 'network-offline'}`}
       role="status"
       aria-live="polite"
     >
-      <IonIcon
-        icon={connected ? cloudDoneOutline : cloudOfflineOutline}
-      />
+      <IonIcon icon={connected ? cloudDoneOutline : cloudOfflineOutline} />
 
-      <span>
-        {connected ? 'En línea' : 'Sin conexión'}
-      </span>
+      <span>{connected ? 'En línea' : 'Sin conexión'}</span>
 
       {connected && (
         <small className="network-type">
-          {connectionType === 'wifi'
-            ? 'WiFi'
-            : connectionType === 'cellular'
-            ? 'Datos móviles'
-            : connectionType}
+          {connectionType === 'wifi' ? 'WiFi' : connectionType === 'cellular' ? 'Datos móviles' : connectionType}
         </small>
       )}
     </div>

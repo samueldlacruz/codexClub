@@ -11,7 +11,14 @@ import {
   IonToolbar,
   useIonAlert,
 } from '@ionic/react';
-import { bookOutline, chatbubblesOutline, homeOutline, logOutOutline, personOutline } from 'ionicons/icons';
+import {
+  bookOutline,
+  chatbubblesOutline,
+  cloudOfflineOutline,
+  homeOutline,
+  logOutOutline,
+  personOutline,
+} from 'ionicons/icons';
 import { useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -23,6 +30,7 @@ const NAV_ITEMS = [
   { path: '/book', label: 'Libro Vivo', icon: bookOutline },
   { path: '/feedback', label: 'Feedback', icon: chatbubblesOutline },
   { path: '/profile', label: 'Perfil', icon: personOutline },
+  { path: '/offline', label: 'Modo Offline', icon: cloudOfflineOutline },
 ];
 
 interface AppMenuProps {

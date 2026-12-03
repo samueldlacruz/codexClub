@@ -2,9 +2,12 @@ import { IonApp, IonRouterOutlet, IonSplitPane, setupIonicReact } from '@ionic/r
 import { IonReactRouter } from '@ionic/react-router';
 import { addIcons } from 'ionicons';
 import { chevronDownCircle } from 'ionicons/icons';
+import { useEffect } from 'react';
 import { Navigate, Route, useLocation } from 'react-router-dom';
 
 import AppMenu from './components/AppMenu';
+import OfflineDemo from './modo_offline/OfflineDemo';
+import { offlineService } from './modo_offline/offline.service';
 import Book from './pages/Book';
 import Feedback from './pages/Feedback';
 import Home from './pages/Home';
@@ -48,6 +51,7 @@ const AppShell: React.FC = () => {
         <Route path="/book" element={<Book />} />
         <Route path="/feedback" element={<Feedback />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/offline" element={<OfflineDemo />} />
         <Route path="/" element={<Navigate to="/welcome" replace />} />
         <Route path="*" element={<Navigate to="/welcome" replace />} />
       </IonRouterOutlet>
@@ -55,12 +59,19 @@ const AppShell: React.FC = () => {
   );
 };
 
-const App: React.FC = () => (
-  <IonApp>
-    <IonReactRouter>
-      <AppShell />
-    </IonReactRouter>
-  </IonApp>
-);
+const App: React.FC = () => {
+  // Inicializa Ionic Storage y el listener de red para el módulo offline-first.
+  useEffect(() => {
+    void offlineService.init().catch((error) => console.error('Error al iniciar offline.service:', error));
+  }, []);
+
+  return (
+    <IonApp>
+      <IonReactRouter>
+        <AppShell />
+      </IonReactRouter>
+    </IonApp>
+  );
+};
 
 export default App;

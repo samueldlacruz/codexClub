@@ -1,7 +1,7 @@
-
-import { useEffect, useState } from 'react';
-import { Network, ConnectionStatus } from '@capacitor/network';
 import type { PluginListenerHandle } from '@capacitor/core';
+import type { ConnectionStatus } from '@capacitor/network';
+import { Network } from '@capacitor/network';
+import { useEffect, useState } from 'react';
 
 export interface NetworkState {
   connected: boolean;
@@ -10,42 +10,35 @@ export interface NetworkState {
 }
 
 export const useNetworkStatus = (): NetworkState => {
-
   // Estado inicial del detector
   const [networkState, setNetworkState] = useState<NetworkState>({
     connected: false,
     connectionType: 'unknown',
-    isLoading: true
+    isLoading: true,
   });
 
   useEffect(() => {
-
     let isActive = true;
     let hasReceivedEvent = false;
     let networkListener: PluginListenerHandle | undefined;
 
     const initializeNetworkListener = async () => {
       try {
-
         // Escuchar cambios de conexión en tiempo real
-        networkListener = await Network.addListener(
-          'networkStatusChange',
-          (status: ConnectionStatus) => {
+        networkListener = await Network.addListener('networkStatusChange', (status: ConnectionStatus) => {
+          hasReceivedEvent = true;
 
-            hasReceivedEvent = true;
+          if (isActive) {
+            setNetworkState({
+              connected: status.connected,
+              connectionType: status.connectionType,
+              isLoading: false,
+            });
 
-            if (isActive) {
-              setNetworkState({
-                connected: status.connected,
-                connectionType: status.connectionType,
-                isLoading: false
-              });
-
-              console.log('Estado de red:', status.connected);
-              console.log('Tipo de conexión:', status.connectionType);
-            }
+            console.log('Estado de red:', status.connected);
+            console.log('Tipo de conexión:', status.connectionType);
           }
-        );
+        });
 
         // Si el componente se desmontó mientras se creaba el listener
         if (!isActive) {
@@ -61,10 +54,9 @@ export const useNetworkStatus = (): NetworkState => {
           setNetworkState({
             connected: status.connected,
             connectionType: status.connectionType,
-            isLoading: false
+            isLoading: false,
           });
         }
-
       } catch (error) {
         console.error('Error al detectar la conexión:', error);
 
@@ -72,7 +64,7 @@ export const useNetworkStatus = (): NetworkState => {
           setNetworkState({
             connected: false,
             connectionType: 'unknown',
-            isLoading: false
+            isLoading: false,
           });
         }
       }
@@ -88,7 +80,6 @@ export const useNetworkStatus = (): NetworkState => {
         networkListener.remove();
       }
     };
-
   }, []);
 
   return networkState;
