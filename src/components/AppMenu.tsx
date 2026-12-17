@@ -16,6 +16,7 @@ import {
   chatbubblesOutline,
   cloudOfflineOutline,
   homeOutline,
+  locationOutline,
   logOutOutline,
   personOutline,
   shareSocialOutline,
@@ -32,6 +33,7 @@ const NAV_ITEMS = [
   { path: '/feedback', label: 'Feedback', icon: chatbubblesOutline },
   { path: '/profile', label: 'Perfil', icon: personOutline },
   { path: '/offline', label: 'Modo Offline', icon: cloudOfflineOutline },
+  { path: '/localizacion', label: 'Localización', icon: locationOutline },
   { path: '/share', label: 'Compartir documentos', icon: shareSocialOutline },
 ];
 

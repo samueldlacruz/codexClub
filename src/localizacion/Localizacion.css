@@ -1,0 +1,174 @@
+.loc-hero {
+  margin: 2px 0 16px;
+}
+
+.loc-hero h1 {
+  margin: 0;
+  color: var(--codex-navy);
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.loc-hero .muted {
+  margin: 7px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.loc-error {
+  border-color: #f6c8c8;
+  background: linear-gradient(135deg, #fdeeee 0%, #fff8f8 100%);
+  box-shadow: none;
+}
+
+.loc-error ion-card-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.loc-error__icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #c0392b;
+  font-size: 19px;
+  box-shadow: 0 4px 12px rgba(192, 57, 43, 0.12);
+}
+
+.loc-error h3 {
+  margin: 0 0 3px;
+  color: var(--codex-navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.loc-error p {
+  margin: 0;
+  color: #7a4a44;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.loc-coords,
+.loc-zone,
+.loc-sensor {
+  display: grid;
+  gap: 14px;
+}
+
+.loc-coords__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.loc-coords__item {
+  padding: 10px 12px;
+  border: 1px solid var(--codex-border);
+  border-radius: 12px;
+  background: var(--codex-bg);
+}
+
+.loc-coords__item span {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--codex-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.loc-coords__item strong {
+  color: var(--codex-navy);
+  font-size: 14.5px;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.loc-coords__timestamp {
+  margin: 0;
+  color: var(--codex-muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.loc-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.loc-actions ion-button {
+  width: 100%;
+}
+
+.loc-zone__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.loc-zone__grid ion-input {
+  --background: #ffffff;
+  font-size: 13px;
+}
+
+.loc-zone__hint {
+  margin: 0;
+  color: var(--codex-muted);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.loc-sensor__error {
+  margin: 0;
+  color: #c0392b;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.btn-stop {
+  --background: #e5484d;
+  --background-hover: #d13c41;
+  --background-activated: #b93438;
+  --color: #ffffff;
+  --border-radius: 14px;
+  --box-shadow: 0 8px 22px rgba(229, 72, 77, 0.24);
+  --padding-top: 0;
+  --padding-bottom: 0;
+  height: 52px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mapa-contenedor {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  width: 100%;
+  height: 400px;
+  margin-bottom: 4px;
+  overflow: hidden;
+  border: 1px solid var(--codex-border);
+  border-radius: var(--codex-radius);
+  background: #e9edf3;
+}
+
+@media (max-width: 420px) {
+  .loc-actions,
+  .loc-zone__grid {
+    grid-template-columns: 1fr;
+  }
+}

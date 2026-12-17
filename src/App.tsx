@@ -7,6 +7,7 @@ import { Navigate, Route, useLocation } from 'react-router-dom';
 
 import Share from './compartir/Share';
 import AppMenu from './components/AppMenu';
+import Localizacion from './localizacion/Localizacion';
 import OfflineDemo from './modo_offline/OfflineDemo';
 import { offlineService } from './modo_offline/offline.service';
 import Book from './pages/Book';
@@ -53,6 +54,7 @@ const AppShell: React.FC = () => {
         <Route path="/feedback" element={<Feedback />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/offline" element={<OfflineDemo />} />
+        <Route path="/localizacion" element={<Localizacion />} />
         <Route path="/share" element={<Share />} />
         <Route path="/" element={<Navigate to="/welcome" replace />} />
         <Route path="*" element={<Navigate to="/welcome" replace />} />
