@@ -22,7 +22,7 @@ import {
   playOutline,
   refreshOutline,
 } from 'ionicons/icons';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import BottomNav from '../components/BottomNav';
 import NetworkIndicator from '../components/detector_red/NetworkIndicator';
@@ -79,12 +79,15 @@ const Localizacion: React.FC = () => {
     if (!eventoGeofence || eventoGeofence.en === ultimoEventoRef.current) return;
     ultimoEventoRef.current = eventoGeofence.en;
     const entro = eventoGeofence.tipo === 'enter';
+    console.log('[DEBUG toast geofence]', eventoGeofence.tipo, eventoGeofence.en);
     void presentToast({
-      message: entro ? 'Has entrado a la zona segura' : 'Has salido de la zona segura',
+      message: entro ? '¡Has llegado al club!' : 'Has salido del club',
       duration: 3000,
       position: 'bottom',
       color: entro ? 'success' : 'warning',
-    });
+    })
+      .then(() => console.log('[DEBUG present exit/enter OK]'))
+      .catch((e) => console.log('[DEBUG present error]', String(e)));
   }, [eventoGeofence, presentToast]);
 
   const handleObtener = async () => {
@@ -133,7 +136,7 @@ const Localizacion: React.FC = () => {
     }
     setZone({ lat, lng, radius });
     void presentToast({
-      message: 'Zona de geofence actualizada.',
+      message: 'Zona del club actualizada.',
       duration: 2000,
       position: 'bottom',
       color: 'primary',
@@ -143,7 +146,7 @@ const Localizacion: React.FC = () => {
   const handleUsarMiPosicion = () => {
     if (!position) {
       void presentToast({
-        message: 'Primero obtén tu posición actual para centrar la zona en ti.',
+        message: 'Primero ubícate para centrar la zona del club en ti.',
         duration: 2500,
         position: 'bottom',
         color: 'warning',
@@ -165,7 +168,7 @@ const Localizacion: React.FC = () => {
           <IonButtons slot="start">
             <IonMenuButton aria-label="Abrir menú" />
           </IonButtons>
-          <IonTitle>Mi Ubicación</IonTitle>
+          <IonTitle>Tu llegada</IonTitle>
         </IonToolbar>
       </IonHeader>
 
@@ -174,12 +177,12 @@ const Localizacion: React.FC = () => {
 
         <div className="screen">
           <section className="loc-hero">
-            <p className="eyebrow">LOCALIZACIÓN Y SENSORES</p>
-            <h1>GPS en tiempo real</h1>
+            <p className="eyebrow">LLEGADA AL CLUB</p>
+            <h1>¿Ya llegaste a las pistas?</h1>
             <p className="muted">
-              Obtiene tu posición con <strong>@capacitor/geolocation</strong>, rastreo continuo con{' '}
-              <strong>watchPosition()</strong>, mapa Leaflet, geofence con <strong>Haversine</strong> y acelerómetro con{' '}
-              <strong>@capacitor/motion</strong>.
+              Tu GPS, el mapa y el sensor del dispositivo para saber cuándo llegas a <strong>Padel Social SD</strong>:
+              verás tu posición, el perímetro del club (geofence con <strong>Haversine</strong>) y el acelerómetro del
+              móvil.
             </p>
           </section>
 
@@ -190,7 +193,7 @@ const Localizacion: React.FC = () => {
                   <IonIcon icon={alertCircleOutline} />
                 </span>
                 <div>
-                  <h3>No se pudo obtener la ubicación</h3>
+                  <h3>No pudimos saber dónde estás</h3>
                   <p>{error.message}</p>
                 </div>
               </IonCardContent>
@@ -198,8 +201,8 @@ const Localizacion: React.FC = () => {
           )}
 
           <div className="section-heading">
-            <h2>Posición actual</h2>
-            <span className="hint">{tracking ? `Rastreando · ${updates} actualizaciones` : 'Sin rastreo'}</span>
+            <h2>Tu posición</h2>
+            <span className="hint">{tracking ? `Siguiéndote · ${updates} lecturas` : 'Sin seguimiento'}</span>
           </div>
 
           <IonCard>
@@ -225,7 +228,7 @@ const Localizacion: React.FC = () => {
                 </div>
               </div>
               <p className="loc-coords__timestamp">
-                {position ? `Actualizado a las ${formatHora(position.timestamp)}` : 'Aún no hay lecturas de GPS'}
+                {position ? `Actualizado a las ${formatHora(position.timestamp)}` : 'Todavía no sabemos dónde estás'}
               </p>
               <div className="loc-actions">
                 <IonButton
@@ -235,7 +238,7 @@ const Localizacion: React.FC = () => {
                   disabled={cargando}
                 >
                   <IonIcon slot="start" icon={locateOutline} />
-                  {cargando ? 'Obteniendo…' : 'Obtener posición'}
+                  {cargando ? 'Ubicando…' : 'Ubicarme ahora'}
                 </IonButton>
                 <IonButton
                   expand="block"
@@ -243,24 +246,26 @@ const Localizacion: React.FC = () => {
                   onClick={() => void handleRastreo()}
                 >
                   <IonIcon slot="start" icon={tracking ? pauseOutline : playOutline} />
-                  {tracking ? 'Detener rastreo' : 'Iniciar rastreo'}
+                  {tracking ? 'Detener seguimiento' : 'Iniciar seguimiento'}
                 </IonButton>
               </div>
             </IonCardContent>
           </IonCard>
 
           <div className="section-heading">
-            <h2>Mapa interactivo</h2>
+            <h2>Mapa de tu llegada</h2>
             <span className="hint">Leaflet · OpenStreetMap</span>
           </div>
           <Mapa lat={position?.coords.latitude ?? null} lng={position?.coords.longitude ?? null} zone={zone} />
 
           <div className="section-heading">
-            <h2>Geofence (Haversine)</h2>
+            <h2>Zona del club (Haversine)</h2>
             <span className={`chip ${dentro ? 'chip--green' : 'chip--warning'}`}>
               {geofence
-                ? `${dentro ? 'Dentro' : 'Fuera'} de la zona · ${Math.round(geofence.distancia)} m`
-                : 'Sin posición'}
+                ? dentro
+                  ? `En el club · ${Math.round(geofence.distancia)} m del centro`
+                  : `A ${Math.round(geofence.distancia)} m del club`
+                : 'Ubícate para comparar'}
             </span>
           </div>
 
@@ -295,22 +300,22 @@ const Localizacion: React.FC = () => {
               <div className="loc-actions">
                 <IonButton expand="block" className="btn-primary" onClick={handleAplicarZona}>
                   <IonIcon slot="start" icon={refreshOutline} />
-                  Aplicar zona
+                  Guardar zona
                 </IonButton>
                 <IonButton expand="block" className="btn-outline" onClick={handleUsarMiPosicion}>
                   <IonIcon slot="start" icon={navigateOutline} />
-                  Usar mi posición
+                  Centrar en mí
                 </IonButton>
               </div>
               <p className="loc-zone__hint">
-                Centro: {zone.lat.toFixed(4)}, {zone.lng.toFixed(4)} · Radio: {zone.radius} m. El círculo azul del mapa
-                marca el perímetro y el rastreo avisa al entrar o salir.
+                Punto de encuentro: {zone.lat.toFixed(4)}, {zone.lng.toFixed(4)} · Radio: {zone.radius} m. El círculo
+                del mapa marca el perímetro del club y te avisamos cuando entres o salgas.
               </p>
             </IonCardContent>
           </IonCard>
 
           <div className="section-heading">
-            <h2>Acelerómetro</h2>
+            <h2>Sensor de movimiento</h2>
             <span className={`chip ${sensorActivo ? 'chip--green' : 'chip--navy'}`}>
               {sensorActivo ? 'Activo' : 'Detenido'}
             </span>
@@ -340,7 +345,7 @@ const Localizacion: React.FC = () => {
               <p className="loc-coords__timestamp">
                 {shakes > 0
                   ? `Sacudidas detectadas: ${shakes} (umbral 25 m/s²)`
-                  : 'Sin sacudidas detectadas. Agita el dispositivo para probar.'}
+                  : 'Sin sacudidas. Agita el dispositivo para probar el sensor.'}
               </p>
               <IonButton
                 expand="block"
@@ -348,7 +353,7 @@ const Localizacion: React.FC = () => {
                 onClick={() => void handleSensor()}
               >
                 <IonIcon slot="start" icon={sensorActivo ? pauseOutline : fitnessOutline} />
-                {sensorActivo ? 'Detener acelerómetro' : 'Iniciar acelerómetro'}
+                {sensorActivo ? 'Desactivar sensor' : 'Activar sensor'}
               </IonButton>
             </IonCardContent>
           </IonCard>

@@ -10,9 +10,9 @@ export interface GeoError {
 
 const MENSAJES: Record<GeoErrorKind, string> = {
   permission:
-    'Permiso de ubicación denegado. Activa el permiso de ubicación en la configuración del dispositivo para usar esta función.',
+    'Sin tu ubicación no podemos avisarte cuando llegues al club. Activa el permiso de ubicación en la configuración del dispositivo.',
   timeout:
-    'El GPS no respondió a tiempo. Verifica que el GPS esté activado y, si estás en interiores, sal a un área abierta.',
+    'No llegamos a ubicarte a tiempo. Verifica que el GPS esté activado y, si estás en interiores, sal a la calle.',
   unavailable: 'Señal GPS no disponible (posible falta de cobertura en interiores). Intenta de nuevo en unos segundos.',
   unsupported: 'La geolocalización no está disponible en este navegador o contexto.',
 };

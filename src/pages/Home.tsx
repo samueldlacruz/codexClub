@@ -232,6 +232,15 @@ const Home: React.FC = () => {
                   <p>Integración MCP del club.</p>
                 </IonCardContent>
               </IonCard>
+              <IonCard button className="quick-card" onClick={() => navigate('/localizacion')}>
+                <IonCardContent>
+                  <span className="quick-card__icon quick-card__icon--navy">
+                    <IonIcon icon={locationOutline} />
+                  </span>
+                  <h3>Llegada al club</h3>
+                  <p>Tu GPS y la zona de las pistas.</p>
+                </IonCardContent>
+              </IonCard>
             </div>
           </section>
         </div>
