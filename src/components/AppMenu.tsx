@@ -18,6 +18,7 @@ import {
   homeOutline,
   logOutOutline,
   personOutline,
+  shareSocialOutline,
 } from 'ionicons/icons';
 import { useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -31,6 +32,7 @@ const NAV_ITEMS = [
   { path: '/feedback', label: 'Feedback', icon: chatbubblesOutline },
   { path: '/profile', label: 'Perfil', icon: personOutline },
   { path: '/offline', label: 'Modo Offline', icon: cloudOfflineOutline },
+  { path: '/share', label: 'Compartir documentos', icon: shareSocialOutline },
 ];
 
 interface AppMenuProps {
